@@ -63,9 +63,26 @@ $base = preg_replace('#/public$#', '', rtrim(dirname($_SERVER['SCRIPT_NAME']), '
 <section id="institucion" class="py-5 border-top">
     <div class="container">
         <div class="text-center mb-4">
-            <h2 class="h3 fw-bold mb-2">Datos del proyecto</h2>
-                    </div>
+            <h2 class="h3 fw-bold mb-0">Datos del proyecto</h2>
+        </div>
         <div class="row g-4 justify-content-center">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <h3 class="h5 fw-bold mb-3"><i class="fa-solid fa-graduation-cap me-2 text-primary"></i>Información académica</h3>
+                        <dl class="row mb-0">
+                            <dt class="col-sm-4">Institución</dt>
+                            <dd class="col-sm-8">Universidad Politécnica del Estado de Morelos (UPEMOR)</dd>
+                            <dt class="col-sm-4">Carrera</dt>
+                            <dd class="col-sm-8">Ingeniería en Tecnologías de la Información e Innovación Digital</dd>
+                            <dt class="col-sm-4">Asignatura</dt>
+                            <dd class="col-sm-8">Aplicaciones Web</dd>
+                            <dt class="col-sm-4">Evidencia</dt>
+                            <dd class="col-sm-8 mb-0">U3. Desarrollo del Back-end</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
             <div class="col-md-6">
                 <div class="card h-100">
                     <div class="card-body p-4">
