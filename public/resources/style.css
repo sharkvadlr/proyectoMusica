@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Catálogo Musical - Hoja de estilos propia (style.css)
+   Identidad visual: "Vinilo" — índigo nocturno, violeta eléctrico y coral
+   ========================================================================== */
+
+:root {
+    --cm-ink:        #1b1530;   /* fondo de cabecera, pie y hero */
+    --cm-ink-soft:   #2a2147;
+    --cm-violet:     #5a3ac8;   /* color principal */
+    --cm-violet-dk:  #3b238f;
+    --cm-coral:      #ff6b57;   /* acento de acciones */
+    --cm-coral-dk:   #e5503c;
+    --cm-teal:       #19b5a5;   /* iconos de secciones */
+    --cm-surface:    #f4f2fb;   /* fondo de secciones alternas */
+    --cm-text:       #1f1a33;
+    --cm-muted:      #6a6485;
+    --cm-radius:     14px;
+
+    /* Se sobreescriben las variables de Bootstrap para que todo el sitio las use */
+    --bs-primary: var(--cm-violet);
+    --bs-primary-rgb: 90, 58, 200;
+    --bs-link-color: var(--cm-violet);
+    --bs-link-hover-color: var(--cm-violet-dk);
+    --bs-body-font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --bs-body-color: var(--cm-text);
+}
+
+body {
+    font-family: var(--bs-body-font-family);
+    color: var(--cm-text);
+    background-color: #ffffff;
+    line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+    font-family: 'Sora', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+h2 { color: var(--cm-ink-soft); }
+
+/* Foco visible para teclado */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--cm-coral);
+    outline-offset: 2px;
+}
+
+/* ---------- Cabecera ---------- */
+.cm-header {
+    background: var(--cm-ink);
+    color: #fff;
+    padding: .75rem 0;
+}
+
+.cm-header .logo-img { height: 48px; width: auto; }
+
+/* ---------- Navegación ---------- */
+.cm-nav {
+    background: #ffffff;
+    border-bottom: 1px solid #e3def5;
+}
+
+.cm-nav .nav-link {
+    color: var(--cm-ink-soft);
+    font-weight: 600;
+    padding: 1rem 1.1rem;
+    border-bottom: 3px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.cm-nav .nav-link:hover,
+.cm-nav .nav-link:focus {
+    color: var(--cm-violet);
+    border-bottom-color: var(--cm-coral);
+}
+
+.cm-nav .nav-link i { color: var(--cm-violet); }
+
+.cm-nav .navbar-toggler { border-color: var(--cm-violet); }
+
+/* ---------- Botones ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--cm-violet);
+    --bs-btn-border-color: var(--cm-violet);
+    --bs-btn-hover-bg: var(--cm-violet-dk);
+    --bs-btn-hover-border-color: var(--cm-violet-dk);
+    --bs-btn-active-bg: var(--cm-violet-dk);
+    --bs-btn-active-border-color: var(--cm-violet-dk);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--cm-violet);
+    --bs-btn-border-color: var(--cm-violet);
+    --bs-btn-hover-bg: var(--cm-violet);
+    --bs-btn-hover-border-color: var(--cm-violet);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--cm-violet-dk);
+    --bs-btn-active-border-color: var(--cm-violet-dk);
+}
+
+/* Botón de acento (sustituye a btn-warning / btn-outline-warning) */
+.btn-accent {
+    background: var(--cm-coral);
+    border: 2px solid var(--cm-coral);
+    color: var(--cm-ink);
+    font-weight: 700;
+    border-radius: 50rem;
+    transition: background .2s ease, border-color .2s ease;
+}
+.btn-accent:hover, .btn-accent:focus {
+    background: var(--cm-coral-dk);
+    border-color: var(--cm-coral-dk);
+    color: #fff;
+}
+
+.btn-outline-accent {
+    background: transparent;
+    border: 2px solid var(--cm-coral);
+    color: var(--cm-coral-dk);
+    font-weight: 600;
+    border-radius: 50rem;
+}
+.btn-outline-accent:hover, .btn-outline-accent:focus {
+    background: var(--cm-coral);
+    color: var(--cm-ink);
+}
+
+/* En fondos oscuros el contorno coral se lee mejor en tono claro */
+.cm-header .btn-outline-accent { color: #ffb3a8; }
+.cm-header .btn-outline-accent:hover { color: var(--cm-ink); }
+
+/* ---------- Hero con disco de vinilo ---------- */
+.hero-section {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(90, 58, 200, .55) 0%, transparent 55%),
+        var(--cm-ink);
+    color: #fff;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(255, 107, 87, .16);
+    color: #ffb3a8;
+    border: 1px solid rgba(255, 107, 87, .5);
+    border-radius: 50rem;
+    padding: .35rem 1rem;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.vinyl {
+    width: min(320px, 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    margin-inline: auto;
+    position: relative;
+    background:
+        radial-gradient(circle, var(--cm-coral) 0 17%, #14102a 17.5% 19%, transparent 19.5%),
+        repeating-radial-gradient(circle, #0f0b1f 0 3px, #221a3f 3px 5px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+    animation: vinyl-spin 14s linear infinite;
+}
+/* Pequeño brillo para dar sensación de surco */
+.vinyl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 30deg, transparent 0 20%, rgba(255,255,255,.12) 25%, transparent 32% 70%, rgba(255,255,255,.1) 75%, transparent 82%);
+}
+@keyframes vinyl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vinyl { animation: none; } }
+
+/* ---------- Secciones y tarjetas ---------- */
+section.bg-light { background-color: var(--cm-surface) !important; }
+
+.card {
+    border-radius: var(--cm-radius);
+    border: 1px solid #e3def5 !important;
+    border-top: 4px solid var(--cm-violet) !important;
+    box-shadow: none !important;
+}
+
+.cm-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--cm-teal);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto .75rem;
+    font-size: 1.4rem;
+}
+
+.hover-lift { transition: transform .2s ease, border-color .2s ease; }
+.hover-lift:hover { transform: translateY(-4px); border-color: var(--cm-violet) !important; }
+
+.form-control:focus {
+    border-color: var(--cm-violet);
+    box-shadow: 0 0 0 .2rem rgba(90, 58, 200, .2);
+}
+
+.text-error h5 { color: #c8321f !important; }
+
+/* ---------- Pie de página ---------- */
+.cm-footer {
+    background: var(--cm-ink);
+    color: #fff;
+    border-top: 4px solid var(--cm-violet);
+}
+.cm-footer a { color: #fff; text-decoration: none; }
+.cm-footer a:hover { color: var(--cm-coral); }
+.cm-footer .cm-footer-title { color: #ffb3a8; }
+.cm-footer i { color: var(--cm-coral); }
+
+/* ---------- Utilidades ---------- */
+.display-none { display: none !important; }
+
+/* Enlace activo de la navegación */
+.cm-nav .nav-link.active { color: var(--cm-violet); border-bottom-color: var(--cm-violet); }
+
+/* Acciones de cada tarjeta: Ver / Editar / Eliminar en una sola fila */
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+.card-actions .btn { border-radius: 50rem; padding-inline: 1rem; font-weight: 600; }
+.card-actions .btn-outline-danger { --bs-btn-color: #c8321f; --bs-btn-border-color: #c8321f; --bs-btn-hover-bg: #c8321f; --bs-btn-hover-border-color: #c8321f; }
