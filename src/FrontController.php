@@ -3,7 +3,7 @@ class FrontController{
     private $prefix;
 
     public function __construct(){
-        $this->prefix="/proyectoMusica";
+    $this->prefix = rtrim(dirname($_SERVER["SCRIPT_NAME"]), "/");
     }
     //funcion para validar que exista una sesion iniciada, si no existe manda al login
     private function validarSesion(){
