@@ -250,3 +250,9 @@
 [2026-11-28 04:58:51] [INFO] Se ha generado con exito la conexión a la base de 
                 datos {"clase":"MyConnetion"}
 [2026-11-28 04:58:51] [INFO] Se ha probado la conexión con exito
+[2026-12-02 19:34:31] [INFO] Se ha creado el logger con exito
+[2026-12-02 19:34:31] [INFO] Se inicia proceso de creación 
+            de conexión {"clase":"MyConnetion"}
+[2026-12-02 19:34:31] [INFO] Se ha generado con exito la conexión a la base de 
+                datos {"clase":"MyConnetion"}
+[2026-12-02 19:34:31] [INFO] Se ha probado la conexión con exito

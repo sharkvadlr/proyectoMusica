@@ -1,13 +1,13 @@
 <?php
-// Front Controller: único punto de entrada de la aplicación (public/index.php).
-// Se fija la raíz del proyecto para que src/, view/ y logs/ (fuera de public/)
+// Front Controller: único punto de entrada de la aplicación (index.php).
+// Se fija la raíz del proyecto para que src/, view/ y logs/
 // se resuelvan igual sin importar desde dónde llegue la petición.
-chdir(dirname(__DIR__));
+chdir(__DIR__);
 session_start();
 ob_start();
 require_once("./src/loader.php");
-//En que ruta se ejecuta el script (sin el directorio public/)
-$base = preg_replace('#/public$#', '', rtrim(dirname($_SERVER['SCRIPT_NAME']), '/'));
+//En que ruta se ejecuta el script
+$base = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
 
 ?>
 <!DOCTYPE html>

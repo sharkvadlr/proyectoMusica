@@ -1,5 +1,4 @@
-# Todo el tráfico se envía a public/, donde vive el Front Controller.
-# Así src/, view/, logs/ y docs/ quedan fuera del alcance directo del navegador.
+# Front Controller: si no es un archivo real (css, js, imágenes), lo atiende index.php
 RewriteEngine On
-RewriteRule ^$ public/ [L]
-RewriteRule ^((?!public/).*)$ public/$1 [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

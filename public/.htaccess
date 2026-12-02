@@ -1,4 +1,0 @@
-# Front Controller: si no es un archivo real (css, js, imágenes), lo atiende index.php
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^ index.php [QSA,L]
