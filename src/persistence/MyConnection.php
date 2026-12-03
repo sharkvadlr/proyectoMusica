@@ -16,10 +16,10 @@ class MyConnetion{
     }
     private function __construct(
         string $host = "localhost",
-            string $user = "artur",
-            string $password = "123",
-            string $database = "proyectoMusica",
-            int $port = 3306
+        string $user = "superadmin",
+        string $password = "1234567890",
+        string $database = "proyectomusica",
+        int $port = 3306
     ){
         $this->host=$host;
         $this->user=$user;
